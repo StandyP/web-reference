@@ -22,17 +22,32 @@ npm run deploy     # 빌드 + 배포
 
 완전 정적 사이트입니다. `npm run build` 하면 `out/` 에 HTML·CSS·JS·이미지가 통째로 떨어지고, 서버가 필요 없어서 아무 정적 호스팅에나 올라갑니다.
 
-### Cloudflare Pages (설정해둔 방식)
+### 배포 (Cloudflare Workers)
 
 ```bash
 npx wrangler login     # 처음 한 번, 브라우저에서 승인
 npm run deploy         # 이후로는 이 한 줄
 ```
 
-끝나면 `https://web-reference-xxx.pages.dev` 주소가 나옵니다. 사이트를 추가하거나 테마를 바꾼 뒤 `npm run deploy` 를 다시 돌리면 덮어쓰기 됩니다.
+공개 주소: <https://web-reference.web-reference.workers.dev>
+
+사이트를 추가하거나 테마를 바꾼 뒤 `npm run deploy` 를 다시 돌리면 덮어쓰기 됩니다. 바뀐 파일만 올라가서 보통 몇 초 걸립니다.
 
 - 설정은 `wrangler.toml`, 캐시 규칙은 `public/_headers` 에 있습니다.
 - 스크린샷은 파일명이 고정이라 1시간 캐시로 잡아뒀습니다. 재캡처하면 금방 반영됩니다.
+- Cloudflare Pages 는 Workers 로 통합돼서 `[assets]` 방식으로 올립니다. `wrangler pages deploy` 는 쓰지 않습니다.
+
+### 백업 (GitHub)
+
+<https://github.com/StandyP/web-reference>
+
+```bash
+git add -A && git commit -m "사이트 추가" && git push
+```
+
+스크린샷까지 통째로 올라갑니다. **다시 찍어도 그때의 디자인은 복구되지 않으니** 이쪽이 사실상 원본 보관소입니다.
+
+JPEG 는 조금만 바뀌어도 통째로 새 파일이라 재캡처할 때마다 히스토리에 원본 크기만큼 쌓입니다. 리뉴얼 확인은 `--all` 보다 `--slug` 로 바뀐 곳만 찍는 쪽이 좋습니다.
 
 ### 다른 곳에 올리고 싶다면
 

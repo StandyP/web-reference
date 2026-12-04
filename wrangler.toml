@@ -1,5 +1,18 @@
-# Cloudflare Pages 배포 설정
-#   배포: npm run deploy   (= npm run build && wrangler pages deploy out)
+# Cloudflare Workers 정적 자산 배포
+#   배포: npm run deploy   (= npm run build && wrangler deploy)
+#
+# Pages 가 Workers 로 통합되면서, 정적 사이트는 [assets] 로 올립니다.
+# 처음 한 번만: npx wrangler login
 name = "web-reference"
 compatibility_date = "2026-12-04"
-pages_build_output_dir = "out"
+
+# https://web-reference.<계정>.workers.dev 로 공개
+workers_dev = true
+
+# 배포마다 생기는 미리보기 URL 은 끔 (개인 아카이브라 필요 없음)
+preview_urls = false
+
+[assets]
+directory = "./out"
+# 없는 주소는 out/404.html 을 보여줌
+not_found_handling = "404-page"
