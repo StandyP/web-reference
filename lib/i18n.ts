@@ -45,7 +45,6 @@ const STRINGS = {
   "lang.label": { ko: "언어", en: "Language", vi: "Ngôn ngữ" },
   "footer.by": { ko: "제작", en: "Made by", vi: "Thực hiện" },
   "footer.name": { ko: "박서영", en: "Seoyeong Park", vi: "Seoyeong Park" },
-  "footer.phone": { ko: "전화", en: "Phone", vi: "Điện thoại" },
   "footer.email": { ko: "이메일", en: "Email", vi: "Email" },
 
   /* 리스트 */

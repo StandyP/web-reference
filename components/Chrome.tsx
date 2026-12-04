@@ -28,7 +28,6 @@ export function Header() {
 }
 
 /* 연락처는 한 곳에서만 고치면 되도록 모아둔다 */
-const PHONE = "010-4720-3403";
 const EMAIL = "tjdud@pybook.co.kr";
 
 /** 전역 푸터 — 제작자 연락처 + 저작권 */
@@ -42,16 +41,6 @@ export function Footer() {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>
             {t("footer.by")} {t("footer.name")}
-          </span>
-          <Divider />
-          <span className="flex items-center gap-1.5">
-            {t("footer.phone")}
-            <a
-              href={`tel:${PHONE.replace(/-/g, "")}`}
-              className="font-mono text-fg-subtle transition-colors hover:text-fg"
-            >
-              {PHONE}
-            </a>
           </span>
           <Divider />
           <span className="flex items-center gap-1.5">

@@ -178,7 +178,7 @@ export const CATEGORIES = [
 
 ### 푸터 연락처
 
-`components/Chrome.tsx` 위쪽의 `PHONE` / `EMAIL` 상수, 이름은 `lib/i18n.ts`의 `footer.name`에 있습니다.
+`components/Chrome.tsx` 위쪽의 `EMAIL` 상수, 이름은 `lib/i18n.ts`의 `footer.name`에 있습니다.
 
 ### 룩앤필 교체 — `design/theme.md`
 
