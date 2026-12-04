@@ -478,5 +478,65 @@
     ],
     "note": "",
     "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "wisdomhouse",
+    "name": "위즈덤하우스",
+    "category": "publisher",
+    "url": "https://www.wisdomhouse.co.kr/",
+    "tags": [
+      "도서 카드",
+      "웹툰·웹소설"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "moonji",
+    "name": "문학과지성사",
+    "category": "publisher",
+    "url": "https://moonji.com/main",
+    "tags": [
+      "신간 배치",
+      "연재"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "agbook",
+    "name": "안그라픽스",
+    "category": "publisher",
+    "url": "https://agbook.co.kr/",
+    "tags": [
+      "디자인 출판",
+      "미니멀"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "pmg",
+    "name": "박문각",
+    "category": "edu",
+    "url": "https://www.pmg.co.kr/user/pmg/main.asp",
+    "tags": [
+      "수험",
+      "정보 밀도"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "pybook",
+    "name": "박영사",
+    "category": "publisher",
+    "url": "https://www.pybook.co.kr/",
+    "tags": [
+      "학술 출판",
+      "타이포"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
   }
 ]
