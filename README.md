@@ -29,13 +29,20 @@ npx wrangler login     # 처음 한 번, 브라우저에서 승인
 npm run deploy         # 이후로는 이 한 줄
 ```
 
-공개 주소: <https://web-reference.web-reference.workers.dev>
+공개 주소: <https://web-reference.for-publisher.workers.dev>
 
 사이트를 추가하거나 테마를 바꾼 뒤 `npm run deploy` 를 다시 돌리면 덮어쓰기 됩니다. 바뀐 파일만 올라가서 보통 몇 초 걸립니다.
 
 - 설정은 `wrangler.toml`, 캐시 규칙은 `public/_headers` 에 있습니다.
 - 스크린샷은 파일명이 고정이라 1시간 캐시로 잡아뒀습니다. 재캡처하면 금방 반영됩니다.
 - Cloudflare Pages 는 Workers 로 통합돼서 `[assets]` 방식으로 올립니다. `wrangler pages deploy` 는 쓰지 않습니다.
+
+주소는 `<워커이름>.<계정 서브도메인>.workers.dev` 형식입니다.
+
+- 앞부분(워커 이름)은 `wrangler.toml` 의 `name` 을 고치고 다시 배포
+- 뒷부분(계정 서브도메인)은 대시보드 **Workers & Pages → Your subdomain → Change**
+
+둘 중 무엇을 바꾸든 **이전 주소는 즉시 끊기고**, 새 주소는 TLS 인증서가 발급될 때까지 1~2분간 접속이 안 됩니다. 이때 브라우저에는 "연결할 수 없음" 으로 보이는데 정상입니다.
 
 ### 백업 (GitHub)
 
