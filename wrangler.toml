@@ -1,0 +1,5 @@
+# Cloudflare Pages 배포 설정
+#   배포: npm run deploy   (= npm run build && wrangler pages deploy out)
+name = "web-reference"
+compatibility_date = "2026-12-04"
+pages_build_output_dir = "out"

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+/* 디자인 토큰 — design/theme.md 에서 생성됩니다 (npm run theme) */
+@import "./theme.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-brand: var(--brand);
+
+  --radius-card: var(--radius-card);
+  --radius-sm: var(--radius-sm);
+  --radius-chip: var(--radius-chip);
+
+  --font-sans: var(--font-stack);
+  --font-mono: var(--font-stack-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------
+ * 타이포 스케일 — 야놀자 NOL 제품 실측값
+ * 숫자는 design/theme.md 에서 옵니다.
+ * ------------------------------------------------------------------ */
+.type-display {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.type-action {
+  font-size: var(--text-action);
+  line-height: var(--leading-action);
+  font-weight: 700;
+}
+
+.type-label {
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  font-weight: 700;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: 400;
+}
+
+.type-badge {
+  font-size: var(--text-badge);
+  line-height: var(--leading-badge);
+  font-weight: 400;
+}
+
+/* 컨트롤 공통 높이 (칩·검색창·토글) */
+.control-h {
+  height: var(--control-h);
+}
+
+/* 스크린샷 프레임 그림자 */
+.shot-shadow {
+  box-shadow: var(--shot-shadow);
+}
+
+/* 버튼 그림자 (elevation utility) */
+.utility-shadow {
+  box-shadow: var(--shadow-utility);
+}

@@ -1,0 +1,7 @@
+# 스크린샷은 파일명이 고정이라 오래 캐시하지 않습니다 (재캡처하면 바로 보이도록)
+/shots/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# 해시가 붙은 빌드 산출물은 영구 캐시
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

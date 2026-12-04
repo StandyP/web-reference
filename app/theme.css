@@ -1,0 +1,56 @@
+/* ------------------------------------------------------------------
+ * 이 파일은 design/theme.md 에서 자동 생성됩니다. 직접 고치지 마세요.
+ * 수정: design/theme.md 를 고친 뒤  npm run theme
+ * ------------------------------------------------------------------ */
+
+:root {
+  --radius-card: 16px;
+  --radius-sm: 8px;
+  --radius-chip: 9999px;
+  --control-h: 40px;
+  --font-stack: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  --font-stack-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-display: 32px;
+  --leading-display: 38px;
+  --text-action: 16px;
+  --leading-action: 19px;
+  --text-label: 14px;
+  --leading-label: 17px;
+  --text-body: 16px;
+  --leading-body: 19px;
+  --text-badge: 12px;
+  --leading-badge: 14px;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --surface-hover: #f2f3f7;
+  --border: #dadbdf;
+  --border-strong: #1b1c1f;
+  --fg: #1b1c1f;
+  --fg-muted: #6e6f73;
+  --fg-subtle: #9a9ba0;
+  --accent: #1b1c1f;
+  --accent-fg: #ffffff;
+  --brand: #f54b1e;
+  --shadow-utility: 0 0 8px rgb(0 0 0 / 0.1);
+  --shot-shadow: 0 0 8px rgb(0 0 0 / 0.1), 0 12px 32px -12px rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121316;
+    --surface: #1b1c1f;
+    --surface-2: #24262a;
+    --surface-hover: #2c2e33;
+    --border: #32343a;
+    --border-strong: #e8e9ec;
+    --fg: #f7f8fb;
+    --fg-muted: #9a9ba0;
+    --fg-subtle: #6e6f73;
+    --accent: #f7f8fb;
+    --accent-fg: #1b1c1f;
+    --brand: #ff7a52;
+    --shadow-utility: 0 0 8px rgb(0 0 0 / 0.4);
+    --shot-shadow: 0 0 8px rgb(0 0 0 / 0.4), 0 16px 40px -14px rgb(0 0 0 / 0.7);
+  }
+}

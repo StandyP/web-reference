@@ -1,0 +1,482 @@
+[
+  {
+    "slug": "changbi",
+    "name": "창비",
+    "category": "publisher",
+    "url": "https://www.changbi.com",
+    "tags": [
+      "그리드",
+      "도서 카드"
+    ],
+    "note": "",
+    "capturedAt": "2026-11-30"
+  },
+  {
+    "slug": "munhak",
+    "name": "문학동네",
+    "category": "publisher",
+    "url": "https://www.munhak.com",
+    "tags": [
+      "타이포",
+      "신간 배치"
+    ],
+    "note": "",
+    "capturedAt": "2026-11-30",
+    "shots": {
+      "desktopFull": [
+        "/shots/munhak/desktop-full-01.jpg",
+        "/shots/munhak/desktop-full-02.jpg",
+        "/shots/munhak/desktop-full-03.jpg",
+        "/shots/munhak/desktop-full-04.jpg",
+        "/shots/munhak/desktop-full-05.jpg"
+      ]
+    }
+  },
+  {
+    "slug": "minumsa",
+    "name": "민음사",
+    "category": "publisher",
+    "url": "https://minumsa.minumsa.com",
+    "tags": [
+      "에디토리얼"
+    ],
+    "note": "",
+    "capturedAt": "2026-11-30"
+  },
+  {
+    "slug": "wjthinkbig",
+    "name": "웅진씽크빅",
+    "category": "edu",
+    "url": "https://www.wjthinkbig.com",
+    "tags": [
+      "학습 서비스",
+      "CTA"
+    ],
+    "note": "",
+    "capturedAt": "2026-11-30"
+  },
+  {
+    "slug": "hyundaicard",
+    "name": "현대카드",
+    "category": "bx",
+    "url": "https://www.hyundaicard.com",
+    "tags": [
+      "브랜드 톤",
+      "모션"
+    ],
+    "note": "",
+    "capturedAt": "2026-11-30"
+  },
+  {
+    "slug": "toss",
+    "name": "토스",
+    "category": "corp",
+    "url": "https://toss.im",
+    "tags": [
+      "스크롤 인터랙션"
+    ],
+    "note": "",
+    "capturedAt": "2026-11-30"
+  },
+  {
+    "slug": "gimmyoung",
+    "name": "김영사",
+    "category": "publisher",
+    "url": "https://www.gimmyoung.com/",
+    "tags": [
+      "도서 카드",
+      "슬라이더"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "jihak",
+    "name": "지학사",
+    "category": "publisher",
+    "url": "https://www.jihak.co.kr/company",
+    "tags": [
+      "교과서",
+      "기업소개"
+    ],
+    "note": "",
+    "shots": {
+      "desktopFull": [
+        "/shots/jihak/desktop-full-01.jpg",
+        "/shots/jihak/desktop-full-02.jpg",
+        "/shots/jihak/desktop-full-03.jpg",
+        "/shots/jihak/desktop-full-04.jpg",
+        "/shots/jihak/desktop-full-05.jpg",
+        "/shots/jihak/desktop-full-06.jpg",
+        "/shots/jihak/desktop-full-07.jpg",
+        "/shots/jihak/desktop-full-08.jpg"
+      ],
+      "mobileFull": [
+        "/shots/jihak/mobile-full-01.jpg",
+        "/shots/jihak/mobile-full-02.jpg",
+        "/shots/jihak/mobile-full-03.jpg",
+        "/shots/jihak/mobile-full-04.jpg",
+        "/shots/jihak/mobile-full-05.jpg",
+        "/shots/jihak/mobile-full-06.jpg",
+        "/shots/jihak/mobile-full-07.jpg",
+        "/shots/jihak/mobile-full-08.jpg",
+        "/shots/jihak/mobile-full-09.jpg"
+      ]
+    },
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "dasan",
+    "name": "다산콘텐츠그룹",
+    "category": "publisher",
+    "url": "https://www.dasan.group/",
+    "tags": [
+      "저자지원",
+      "웹소설"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "visang-book",
+    "name": "비상교재",
+    "category": "edu",
+    "url": "https://book.visang.com/main",
+    "tags": [
+      "교재몰",
+      "학습자료"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "iscream-media",
+    "name": "아이스크림미디어",
+    "category": "edu",
+    "url": "https://i-screammedia.com/index",
+    "tags": [
+      "에듀테크",
+      "기업소개"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "iscream-mall",
+    "name": "아이스크림몰",
+    "category": "edu",
+    "url": "https://i-screammall.co.kr/",
+    "tags": [
+      "커머스",
+      "초등"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "gilbut-textbook",
+    "name": "길벗 교과서",
+    "category": "edu",
+    "url": "https://textbook.gilbut.co.kr/",
+    "tags": [
+      "교과서",
+      "자료실"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "hakjisa-branding",
+    "name": "학지사 HCG",
+    "category": "bx",
+    "url": "https://branding.hakjisa.kr/",
+    "tags": [
+      "브랜드 사이트",
+      "타이포"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "fmk",
+    "name": "에프엠케이",
+    "category": "bx",
+    "url": "https://fmkcos.co.kr/",
+    "tags": [
+      "화장품",
+      "브랜드몰"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "samik",
+    "name": "삼익제약",
+    "category": "corp",
+    "url": "https://www.samik.co.kr/",
+    "tags": [
+      "제약"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "hd-hhi",
+    "name": "HD현대중공업",
+    "category": "corp",
+    "url": "https://hd-hhi.com/kr/main",
+    "tags": [
+      "중공업",
+      "대기업"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "hanwha",
+    "name": "한화그룹",
+    "category": "corp",
+    "url": "https://www.hanwha.co.kr/",
+    "tags": [
+      "대기업",
+      "그룹사"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "mdskorea",
+    "name": "엠디에스코리아",
+    "category": "corp",
+    "url": "https://www.mdskorea.co.kr/kr/",
+    "tags": [
+      "식품",
+      "브랜드"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "kelim",
+    "name": "계림",
+    "category": "corp",
+    "url": "https://www.kelim.net/",
+    "tags": [
+      "제조",
+      "건축자재"
+    ],
+    "note": "",
+    "shots": {
+      "mobileFull": [
+        "/shots/kelim/mobile-full-01.jpg",
+        "/shots/kelim/mobile-full-02.jpg",
+        "/shots/kelim/mobile-full-03.jpg",
+        "/shots/kelim/mobile-full-04.jpg",
+        "/shots/kelim/mobile-full-05.jpg",
+        "/shots/kelim/mobile-full-06.jpg",
+        "/shots/kelim/mobile-full-07.jpg",
+        "/shots/kelim/mobile-full-08.jpg",
+        "/shots/kelim/mobile-full-09.jpg",
+        "/shots/kelim/mobile-full-10.jpg"
+      ]
+    },
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "cnrres",
+    "name": "씨엔알리서치",
+    "category": "corp",
+    "url": "https://www.cnrres.com/",
+    "tags": [
+      "CRO",
+      "영문"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "dbglobalchip",
+    "name": "DB글로벌칩",
+    "category": "corp",
+    "url": "https://www.dbglobalchip.com/kr/",
+    "tags": [
+      "반도체"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "tomatosystem",
+    "name": "토마토시스템",
+    "category": "corp",
+    "url": "https://tomatosystem.co.kr/kr/",
+    "tags": [
+      "IT",
+      "SI"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "samsungfund",
+    "name": "삼성자산운용",
+    "category": "corp",
+    "url": "https://www.samsungfund.com/fund/main.do",
+    "tags": [
+      "금융",
+      "펀드"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "studiors",
+    "name": "studiors",
+    "category": "agency",
+    "url": "https://studiors.be/projects/",
+    "tags": [
+      "포트폴리오",
+      "해외"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "theglim",
+    "name": "The Glim",
+    "category": "agency",
+    "url": "https://theglim.co.kr/",
+    "tags": [
+      "UX/BX",
+      "레퍼런스"
+    ],
+    "note": "",
+    "shots": {
+      "desktopFull": [
+        "/shots/theglim/desktop-full-01.jpg",
+        "/shots/theglim/desktop-full-02.jpg",
+        "/shots/theglim/desktop-full-03.jpg",
+        "/shots/theglim/desktop-full-04.jpg",
+        "/shots/theglim/desktop-full-05.jpg",
+        "/shots/theglim/desktop-full-06.jpg",
+        "/shots/theglim/desktop-full-07.jpg",
+        "/shots/theglim/desktop-full-08.jpg",
+        "/shots/theglim/desktop-full-09.jpg",
+        "/shots/theglim/desktop-full-10.jpg",
+        "/shots/theglim/desktop-full-11.jpg",
+        "/shots/theglim/desktop-full-12.jpg"
+      ],
+      "mobileFull": [
+        "/shots/theglim/mobile-full-01.jpg",
+        "/shots/theglim/mobile-full-02.jpg",
+        "/shots/theglim/mobile-full-03.jpg",
+        "/shots/theglim/mobile-full-04.jpg",
+        "/shots/theglim/mobile-full-05.jpg",
+        "/shots/theglim/mobile-full-06.jpg",
+        "/shots/theglim/mobile-full-07.jpg",
+        "/shots/theglim/mobile-full-08.jpg",
+        "/shots/theglim/mobile-full-09.jpg",
+        "/shots/theglim/mobile-full-10.jpg",
+        "/shots/theglim/mobile-full-11.jpg",
+        "/shots/theglim/mobile-full-12.jpg"
+      ]
+    },
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "giantsoft",
+    "name": "거인소프트",
+    "category": "agency",
+    "url": "https://giantsoft.co.kr/",
+    "tags": [
+      "웹에이전시",
+      "포트폴리오"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "kisdi40",
+    "name": "KISDI 40주년 e-역사관",
+    "category": "etc",
+    "url": "https://kisdi40history.re.kr/",
+    "tags": [
+      "기념사이트",
+      "아카이브"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "addwel",
+    "name": "애드웰",
+    "category": "commerce",
+    "url": "https://www.addwel.co.kr/",
+    "tags": [
+      "커머스",
+      "법인몰"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-03"
+  },
+  {
+    "slug": "kgenc-history",
+    "name": "KG엔지니어링 디지털 역사관",
+    "category": "corp",
+    "url": "https://history.kgenc.kr/kr/past/history",
+    "tags": [
+      "역사관",
+      "스크롤 연출"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "ohou",
+    "name": "오늘의집",
+    "category": "commerce",
+    "url": "https://ohou.se/",
+    "tags": [
+      "라이프스타일",
+      "콘텐츠 커머스"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "remember-career",
+    "name": "리멤버 커리어",
+    "category": "recruit",
+    "url": "https://career.rememberapp.co.kr/job/postings",
+    "tags": [
+      "경력직",
+      "공고 리스트"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "saramin",
+    "name": "사람인",
+    "category": "recruit",
+    "url": "https://www.saramin.co.kr/zf_user/",
+    "tags": [
+      "채용 플랫폼",
+      "정보 밀도"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  },
+  {
+    "slug": "jobkorea",
+    "name": "잡코리아",
+    "category": "recruit",
+    "url": "https://www.jobkorea.co.kr/",
+    "tags": [
+      "채용 플랫폼",
+      "정보 밀도"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-04"
+  }
+]
