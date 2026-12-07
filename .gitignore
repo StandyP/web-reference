@@ -40,3 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# wrangler 로컬 시크릿
+.dev.vars
+.dev.vars*
+
+# wrangler 로컬 상태
+.wrangler/

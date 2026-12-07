@@ -1,12 +1,16 @@
-# Cloudflare Workers 정적 자산 배포
+# Cloudflare Workers 배포
 #   배포: npm run deploy   (= npm run build && wrangler deploy)
+#   처음 한 번만: npx wrangler login
 #
-# Pages 가 Workers 로 통합되면서, 정적 사이트는 [assets] 로 올립니다.
-# 처음 한 번만: npx wrangler login
+# 정적 파일(out/)을 서빙하면서 /api/add 만 worker/index.js 가 처리합니다.
+# 비밀번호·GitHub 토큰은 시크릿으로 따로 넣습니다:
+#   npx wrangler secret put ADD_PASSWORD
+#   npx wrangler secret put GH_TOKEN
 name = "web-reference"
 compatibility_date = "2026-12-04"
+main = "./worker/index.js"
 
-# https://web-reference.<계정>.workers.dev 로 공개
+# https://web-reference.for-publisher.workers.dev
 workers_dev = true
 
 # 배포마다 생기는 미리보기 URL 은 끔 (개인 아카이브라 필요 없음)
@@ -14,5 +18,8 @@ preview_urls = false
 
 [assets]
 directory = "./out"
+binding = "ASSETS"
 # 없는 주소는 out/404.html 을 보여줌
 not_found_handling = "404-page"
+# 이 경로만 정적 파일보다 Worker 를 먼저 태운다
+run_worker_first = ["/api/add"]

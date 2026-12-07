@@ -105,6 +105,56 @@ const STRINGS = {
     vi: "Chưa có ảnh toàn trang.",
   },
 
+  /* 등록 페이지 */
+  "add.title": { ko: "사이트 등록", en: "Add a site", vi: "Thêm trang" },
+  "add.intro": {
+    ko: "주소와 카테고리를 넣으면 데스크탑·모바일을 자동으로 캡처합니다.",
+    en: "Enter a URL and category — desktop and mobile are captured automatically.",
+    vi: "Nhập URL và danh mục — desktop và mobile sẽ được chụp tự động.",
+  },
+  "add.url": { ko: "주소", en: "URL", vi: "Địa chỉ" },
+  "add.category": { ko: "카테고리", en: "Category", vi: "Danh mục" },
+  "add.name": { ko: "이름", en: "Name", vi: "Tên" },
+  "add.namePlaceholder": {
+    ko: "비워두면 주소에서 자동으로",
+    en: "Leave blank to derive from the URL",
+    vi: "Để trống sẽ lấy từ địa chỉ",
+  },
+  "add.tags": { ko: "태그", en: "Tags", vi: "Thẻ" },
+  "add.tagsPlaceholder": {
+    ko: "쉼표로 구분 — 그리드, 타이포",
+    en: "Comma separated — grid, typography",
+    vi: "Phân cách bằng dấu phẩy — lưới, kiểu chữ",
+  },
+  "add.optional": { ko: "선택", en: "optional", vi: "tuỳ chọn" },
+  "add.password": { ko: "비밀번호", en: "Password", vi: "Mật khẩu" },
+  "add.submit": { ko: "등록하기", en: "Add site", vi: "Thêm" },
+  "add.submitting": { ko: "보내는 중…", en: "Sending…", vi: "Đang gửi…" },
+  "add.selectCategory": { ko: "선택하세요", en: "Select one", vi: "Chọn một" },
+  "add.done": {
+    ko: "캡처를 시작했습니다. 2~3분 뒤 목록에 나타납니다.",
+    en: "Capture started. It will appear in the list in 2–3 minutes.",
+    vi: "Đã bắt đầu chụp. Sẽ xuất hiện trong danh sách sau 2–3 phút.",
+  },
+  "add.doneHint": {
+    ko: "이 페이지를 닫아도 됩니다. 새로고침해도 바로 보이지는 않습니다.",
+    en: "You can close this page. A refresh won't show it immediately.",
+    vi: "Bạn có thể đóng trang này. Tải lại sẽ chưa thấy ngay.",
+  },
+  "add.addAnother": { ko: "하나 더 등록", en: "Add another", vi: "Thêm trang khác" },
+  "add.backToList": { ko: "목록으로", en: "Back to list", vi: "Về danh sách" },
+  "add.errNetwork": {
+    ko: "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+    en: "Could not reach the server. Please try again shortly.",
+    vi: "Không kết nối được máy chủ. Vui lòng thử lại sau.",
+  },
+  "add.errRequired": {
+    ko: "주소, 카테고리, 비밀번호는 필수입니다.",
+    en: "URL, category and password are required.",
+    vi: "Địa chỉ, danh mục và mật khẩu là bắt buộc.",
+  },
+  "add.link": { ko: "사이트 등록", en: "Add a site", vi: "Thêm trang" },
+
   /* 카테고리 */
   "cat.publisher": { ko: "출판사", en: "Publishing", vi: "Nhà xuất bản" },
   "cat.edu": { ko: "에듀", en: "Education", vi: "Giáo dục" },

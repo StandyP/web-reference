@@ -1,0 +1,99 @@
+name: 사이트 등록
+
+# 사이트의 /add 페이지에서 Worker 가 이 이벤트를 쏩니다.
+# Actions 탭에서 "Run workflow" 로 직접 돌릴 수도 있습니다.
+on:
+  repository_dispatch:
+    types: [add-site]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "사이트 주소"
+        required: true
+      category:
+        description: "publisher / edu / bx / corp / agency / commerce / recruit / etc"
+        required: true
+      name:
+        description: "이름 (비우면 주소에서 자동)"
+        required: false
+      tags:
+        description: "태그, 쉼표로 구분"
+        required: false
+
+# 두 명이 동시에 등록해도 커밋이 꼬이지 않도록 한 번에 하나씩
+concurrency:
+  group: add-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: 브라우저 설치
+        run: |
+          npx playwright install --with-deps chromium
+          # 봇 차단 사이트용. 실패해도 번들 Chromium 으로 떨어지므로 무시한다.
+          npx playwright install chrome || true
+
+      - name: 입력값 정리
+        id: input
+        env:
+          # repository_dispatch 와 workflow_dispatch 양쪽을 받는다
+          URL: ${{ github.event.client_payload.url || inputs.url }}
+          CATEGORY: ${{ github.event.client_payload.category || inputs.category }}
+          NAME: ${{ github.event.client_payload.name || inputs.name }}
+          TAGS: ${{ github.event.client_payload.tags || inputs.tags }}
+        run: |
+          {
+            echo "url=$URL"
+            echo "category=$CATEGORY"
+            echo "name=$NAME"
+            echo "tags=$TAGS"
+          } >> "$GITHUB_OUTPUT"
+          echo "등록: $URL ($CATEGORY)"
+
+      - name: 캡처
+        env:
+          URL: ${{ steps.input.outputs.url }}
+          CATEGORY: ${{ steps.input.outputs.category }}
+          NAME: ${{ steps.input.outputs.name }}
+          TAGS: ${{ steps.input.outputs.tags }}
+        run: |
+          args=("$URL" --category "$CATEGORY" --wait 3000)
+          [ -n "$NAME" ] && args+=(--name "$NAME")
+          [ -n "$TAGS" ] && args+=(--tags "$TAGS")
+          node scripts/capture.mjs "${args[@]}"
+
+      - name: 커밋
+        env:
+          URL: ${{ steps.input.outputs.url }}
+        run: |
+          git config user.name  "web-reference bot"
+          git config user.email "noreply@github.com"
+          git add data/sites.json public/shots
+          if git diff --staged --quiet; then
+            echo "바뀐 게 없어 커밋을 건너뜁니다."
+            exit 0
+          fi
+          git commit -m "사이트 추가: $URL"
+          git push
+
+      - name: 배포
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy

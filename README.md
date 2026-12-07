@@ -44,6 +44,30 @@ npm run deploy         # 이후로는 이 한 줄
 
 둘 중 무엇을 바꾸든 **이전 주소는 즉시 끊기고**, 새 주소는 TLS 인증서가 발급될 때까지 1~2분간 접속이 안 됩니다. 이때 브라우저에는 "연결할 수 없음" 으로 보이는데 정상입니다.
 
+### 등록 기능 설정
+
+`/add` 페이지가 동작하려면 비밀값 4개가 필요합니다. 한 번만 넣으면 됩니다.
+
+**Cloudflare 쪽** (터미널에서, 값은 입력 후 화면에 안 보입니다)
+
+```bash
+npx wrangler secret put ADD_PASSWORD   # 등록용 비밀번호. 길게 잡으세요
+npx wrangler secret put GH_TOKEN       # 아래에서 만든 GitHub 토큰
+```
+
+`GH_TOKEN` 은 <https://github.com/settings/tokens> → **Generate new token (classic)** → `repo` 체크. 이 토큰은 Actions 를 깨우는 용도입니다.
+
+**GitHub 쪽** — 저장소 **Settings → Secrets and variables → Actions → New repository secret**
+
+| 이름 | 값 |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare 대시보드 → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** 템플릿 |
+| `CLOUDFLARE_ACCOUNT_ID` | `ef7bf2e14252cac1502b6dc47ba1ad04` |
+
+설정 후 `npm run deploy` 를 한 번 돌려야 Worker 가 반영됩니다.
+
+> 비밀번호는 공개 주소에 붙은 자물쇠입니다. 짧으면 계속 찔러보는 시도에 뚫릴 수 있으니 **16자 이상**으로 잡으세요. 바꾸려면 `npx wrangler secret put ADD_PASSWORD` 를 다시 돌리면 됩니다.
+
 ### 백업 (GitHub)
 
 <https://github.com/StandyP/web-reference>
@@ -63,6 +87,24 @@ JPEG 는 조금만 바뀌어도 통째로 새 파일이라 재캡처할 때마�
 ---
 
 ## 사이트 추가하기
+
+### 1. 사이트에서 등록 (다른 사람도 가능)
+
+<https://web-reference.for-publisher.workers.dev/add> 에서 주소·카테고리·비밀번호를 넣으면 2~3분 뒤 목록에 나타납니다. GitHub 계정 없이 **주소와 비밀번호만** 있으면 됩니다.
+
+동작 순서:
+
+```
+[등록 페이지]  URL + 카테고리 + 비밀번호
+      ↓ POST /api/add
+[Worker]       비밀번호 확인 (worker/index.js)
+      ↓ repository_dispatch
+[Actions]      캡처 → sites.json 갱신 → 커밋 → 배포
+```
+
+비밀번호와 GitHub 토큰은 Cloudflare 시크릿에만 있고 브라우저로 내려가지 않습니다. 설정은 아래 **등록 기능 설정** 참고.
+
+### 2. 내 컴퓨터에서 등록
 
 URL만 주면 캡처 → 이미지 저장 → `data/sites.json` 등록까지 한 번에 됩니다.
 
@@ -234,7 +276,11 @@ app/
   layout.tsx              폰트·메타 + LocaleProvider
   page.tsx                리스트 (서버) → SiteBrowser
   site/[slug]/page.tsx    상세 (서버) → SiteInfo · ShotViewer · SiteNav
+app/add/page.tsx          사이트 등록 페이지
+worker/index.js           /api/add — 비밀번호 확인 후 Actions 호출
+.github/workflows/        add-site.yml — 캡처 → 커밋 → 배포
 components/
+  AddSiteForm.tsx         등록 폼
   Chrome.tsx              전역 헤더 · 푸터
   LocaleProvider.tsx      언어 상태 (localStorage, 탭 간 동기화)
   LanguageSelect.tsx      헤더 언어 드롭다운

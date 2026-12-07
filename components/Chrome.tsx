@@ -21,7 +21,15 @@ export function Header() {
           </span>
         </Link>
 
-        <LanguageSelect />
+        <div className="flex items-center gap-2">
+          <Link
+            href="/add"
+            className="type-label flex h-9 items-center rounded-[var(--radius-chip)] border border-border bg-surface px-3.5 text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
+          >
+            {t("add.link")}
+          </Link>
+          <LanguageSelect />
+        </div>
       </div>
     </header>
   );
