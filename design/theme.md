@@ -31,7 +31,9 @@
 | fg-subtle | #9a9ba0 | 가장 흐린 글자 ※ muted와 hairline 사이 보간 |
 | accent | #1b1c1f | 선택된 칩, 버튼 바탕 (제품 primary) |
 | accent-fg | #ffffff | 그 위에 얹는 글자 |
-| brand | #f54b1e | 야놀자 오렌지 — 워드마크 전용 (Pantone 2028C) |
+| brand | #f54b1e | 야놀자 오렌지 — 워드마크 (Pantone 2028C) |
+| brand-strong | #d6380f | 오렌지 버튼 바탕 ※ brand 는 흰 글자 대비 3.55:1 로 미달이라 한 단계 진하게 |
+| brand-strong-fg | #ffffff | 그 위에 얹는 글자 ※ 대비 4.74:1 |
 
 ## 색 — 다크
 
@@ -51,6 +53,8 @@
 | accent | #f7f8fb | 선택된 칩, 버튼 바탕 ※ |
 | accent-fg | #1b1c1f | 그 위에 얹는 글자 ※ |
 | brand | #ff7a52 | 어두운 바탕용 오렌지 ※ |
+| brand-strong | #ff7a52 | 오렌지 버튼 바탕 ※ 어두운 바탕에서는 밝게 |
+| brand-strong-fg | #1b1c1f | 그 위에 얹는 글자 ※ 대비 6.62:1 |
 
 ## 그림자 — 라이트
 

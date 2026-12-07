@@ -31,6 +31,8 @@ const REQUIRED = [
   "accent",
   "accent-fg",
   "brand",
+  "brand-strong",
+  "brand-strong-fg",
   "radius-card",
   "radius-sm",
   "radius-chip",

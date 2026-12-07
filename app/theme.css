@@ -32,6 +32,8 @@
   --accent: #1b1c1f;
   --accent-fg: #ffffff;
   --brand: #f54b1e;
+  --brand-strong: #d6380f;
+  --brand-strong-fg: #ffffff;
   --shadow-utility: 0 0 8px rgb(0 0 0 / 0.1);
   --shot-shadow: 0 0 8px rgb(0 0 0 / 0.1), 0 12px 32px -12px rgb(0 0 0 / 0.18);
 }
@@ -50,6 +52,8 @@
     --accent: #f7f8fb;
     --accent-fg: #1b1c1f;
     --brand: #ff7a52;
+    --brand-strong: #ff7a52;
+    --brand-strong-fg: #1b1c1f;
     --shadow-utility: 0 0 8px rgb(0 0 0 / 0.4);
     --shot-shadow: 0 0 8px rgb(0 0 0 / 0.4), 0 16px 40px -14px rgb(0 0 0 / 0.7);
   }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Plus } from "lucide-react";
 import LanguageSelect from "./LanguageSelect";
 import { useLocale } from "./LocaleProvider";
 
@@ -22,10 +23,12 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-2">
+          {/* 옆의 언어 선택과 구분되도록 색을 채운다 */}
           <Link
             href="/add"
-            className="type-label flex h-9 items-center rounded-[var(--radius-chip)] border border-border bg-surface px-3.5 text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
+            className="type-label flex h-9 items-center gap-1.5 rounded-[var(--radius-chip)] bg-brand-strong pl-3 pr-3.5 text-brand-strong-fg transition-opacity hover:opacity-90"
           >
+            <Plus size={15} strokeWidth={2.4} aria-hidden />
             {t("add.link")}
           </Link>
           <LanguageSelect />

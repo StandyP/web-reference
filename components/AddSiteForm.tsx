@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES } from "@/lib/sites";
 import { useLocale } from "./LocaleProvider";
@@ -19,6 +20,7 @@ export default function AddSiteForm() {
   const [name, setName] = useState("");
   const [tags, setTags] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   const sending = status.kind === "sending";
@@ -148,13 +150,28 @@ export default function AddSiteForm() {
       </Field>
 
       <Field label={t("add.password")} required>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete="current-password"
-          className={inputClass}
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? "text" : "password"}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            className={`${inputClass} pr-11`}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={t(showPassword ? "add.hidePassword" : "add.showPassword")}
+            aria-pressed={showPassword}
+            className="absolute right-0 top-0 flex h-full w-11 items-center justify-center rounded-r-[var(--radius-sm)] text-fg-subtle transition-colors hover:text-fg focus-visible:text-fg focus-visible:outline-none"
+          >
+            {showPassword ? (
+              <EyeOff size={17} strokeWidth={1.9} aria-hidden />
+            ) : (
+              <Eye size={17} strokeWidth={1.9} aria-hidden />
+            )}
+          </button>
+        </div>
       </Field>
 
       {status.kind === "error" && (

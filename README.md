@@ -296,7 +296,9 @@ npm run theme     # design/theme.md → app/theme.css
 - 서체 **Pretendard** (jsDelivr CDN, `app/layout.tsx`의 `<link>`)
 - 화이트 캔버스 + 잉크 `#1B1C1F`, 뉴트럴 필 `#F7F8FB`, 헤어라인 `#DADBDF`
 - 모서리 16px(`md`) / 8px(`sm`) / pill, 라벨·버튼은 700 weight
-- 야놀자 오렌지 `#F54B1E`는 원문이 "그룹 아이덴티티·로고 전용, 제품 CTA로 승격 금지"로 못박아서 **헤더 워드마크에만** 씁니다
+- 야놀자 오렌지 `#F54B1E`는 워드마크에, 한 단계 진한 `brand-strong`(#D6380F)은 "사이트 등록" 버튼에 씁니다
+  — 원문은 오렌지를 제품 CTA로 쓰지 말라고 하지만, 이건 야놀자 제품이 아니라 이 사이트의 선택입니다
+- 아이콘은 [Lucide](https://lucide.dev) (`lucide-react`)
 
 야놀자 문서에 없어서 보정한 값(다크 테마 전체, `fg-subtle`, 그림자 앰비언트 등)은 `design/theme.md`의 쓰임 칸에 `※`로 표시해뒀습니다.
 

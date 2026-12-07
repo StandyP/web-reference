@@ -129,6 +129,16 @@ const STRINGS = {
   "add.optional": { ko: "선택", en: "optional", vi: "tuỳ chọn" },
   "add.password": { ko: "비밀번호", en: "Password", vi: "Mật khẩu" },
   "add.submit": { ko: "등록하기", en: "Add site", vi: "Thêm" },
+  "add.showPassword": {
+    ko: "비밀번호 보기",
+    en: "Show password",
+    vi: "Hiện mật khẩu",
+  },
+  "add.hidePassword": {
+    ko: "비밀번호 숨기기",
+    en: "Hide password",
+    vi: "Ẩn mật khẩu",
+  },
   "add.submitting": { ko: "보내는 중…", en: "Sending…", vi: "Đang gửi…" },
   "add.selectCategory": { ko: "선택하세요", en: "Select one", vi: "Chọn một" },
   "add.done": {
