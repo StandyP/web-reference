@@ -94,6 +94,7 @@ jobs:
 
       - name: 배포
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # 왼쪽은 wrangler 가 찾는 이름, 오른쪽은 GitHub 에 등록한 이름
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUD_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUD_ACCOUNT_ID }}
         run: npm run deploy

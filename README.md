@@ -73,8 +73,8 @@ npx wrangler secret put GH_TOKEN       # 아래에서 만든 GitHub 토큰
 
 | 이름 | 값 |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** 템플릿. TTL 은 비워두면 무기한 |
-| `CLOUDFLARE_ACCOUNT_ID` | `ef7bf2e14252cac1502b6dc47ba1ad04` |
+| `CLOUD_API_TOKEN` | Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** 템플릿. TTL 은 비워두면 무기한 |
+| `CLOUD_ACCOUNT_ID` | `ef7bf2e14252cac1502b6dc47ba1ad04` |
 
 설정 후 `npm run deploy` 를 한 번 돌려야 Worker 가 반영됩니다.
 
