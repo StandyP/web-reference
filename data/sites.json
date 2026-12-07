@@ -544,7 +544,10 @@
     "name": "remainlayer",
     "category": "agency",
     "url": "https://remainlayer.com/",
-    "tags": [],
+    "tags": [
+      "웹에이전시",
+      "포트폴리오"
+    ],
     "note": "",
     "capturedAt": "2026-12-07"
   }
