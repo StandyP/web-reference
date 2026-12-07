@@ -9,7 +9,8 @@
     "capture": "node scripts/capture.mjs",
     "theme": "node scripts/theme.mjs",
     "deploy": "npm run build && npx wrangler deploy",
-    "preview": "npm run build && npx serve out"
+    "preview": "npm run build && npx serve out",
+    "save": "node scripts/save.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
