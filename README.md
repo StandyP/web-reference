@@ -11,10 +11,31 @@
 ## 실행
 
 ```bash
+npm run save       # 배포 + GitHub 백업 ← 평소엔 이것만
 npm run dev        # http://localhost:3000  개발
 npm run preview    # 빌드 결과를 그대로 미리보기
-npm run deploy     # 빌드 + 배포
+npm run deploy     # 배포만 (백업 안 함)
 ```
+
+`data/sites.json` 이나 `design/theme.md` 를 직접 고친 뒤에는 `npm run save` 한 줄이면 됩니다.
+
+```bash
+npm run save
+npm run save -- "메모 정리"     # 커밋 메시지를 직접 적고 싶을 때
+```
+
+메시지를 안 적으면 바뀐 내용에서 자동으로 만듭니다 — `사이트 추가: 박영사`, `테마 수정` 같은 식.
+
+**순서가 중요합니다.** `save` 는 이 순서로 돕니다.
+
+```
+1. 내 변경사항 커밋
+2. GitHub 에서 받아오기   ← 등록 폼으로 들어온 사이트를 먼저 합친다
+3. 빌드 + 배포
+4. GitHub 에 올리기
+```
+
+2번을 건너뛰고 배포하면, 그 사이 다른 사람이 폼으로 등록한 사이트가 내 오래된 목록으로 **덮여서 사라집니다.** `npm run deploy` 는 이 과정 없이 바로 올리므로, 혼자 쓰는 게 확실할 때만 쓰세요.
 
 ---
 
@@ -309,6 +330,7 @@ app/theme.css             ← theme.md 에서 자동 생성. 직접 수정 금�
 public/shots/<slug>/      desktop|mobile-thumb|full.jpg
 scripts/capture.mjs       Playwright 캡처
 scripts/theme.mjs         theme.md → theme.css 변환
+scripts/save.mjs          배포 + 백업 (npm run save)
 ```
 
 ### 파일 이름 규칙
