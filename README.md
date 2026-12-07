@@ -55,13 +55,25 @@ npx wrangler secret put ADD_PASSWORD   # 등록용 비밀번호. 길게 잡으�
 npx wrangler secret put GH_TOKEN       # 아래에서 만든 GitHub 토큰
 ```
 
-`GH_TOKEN` 은 <https://github.com/settings/tokens> → **Generate new token (classic)** → `repo` 체크. 이 토큰은 Actions 를 깨우는 용도입니다.
+`GH_TOKEN` 은 <https://github.com/settings/personal-access-tokens> → **Generate new token** (fine-grained) 에서 만듭니다. Actions 를 깨우는 용도입니다.
+
+| 항목 | 값 |
+| --- | --- |
+| Repository access | **Only select repositories** → `web-reference` |
+| Permissions → Contents | **Read and write** |
+| Expiration | **No expiration** (아래 설명) |
+
+저장소 하나에만 쓸 수 있는 토큰이라, 새어나가도 다른 저장소는 건드리지 못합니다.
+
+**만료일을 두지 않는 이유**: GitHub 은 토큰 만료 전에 알려주지 않습니다. 만료되면 등록 폼이 조용히 실패하고, 몇 달 뒤에야 "안 되네?" 하고 발견하게 됩니다. 권한이 이 저장소 하나로 묶여 있으니 무기한으로 두고, 대신 혹시 새어나갔다 싶으면 그때 폐기하는 편이 낫습니다.
+
+기한을 두고 싶다면 최대 **366일**까지 됩니다. 그 경우 만료되면 등록 시 *"GitHub 토큰이 만료됐거나…"* 메시지가 뜨니, 보이면 새로 발급해서 `npx wrangler secret put GH_TOKEN` 으로 바꿔주세요.
 
 **GitHub 쪽** — 저장소 **Settings → Secrets and variables → Actions → New repository secret**
 
 | 이름 | 값 |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare 대시보드 → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** 템플릿 |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** 템플릿. TTL 은 비워두면 무기한 |
 | `CLOUDFLARE_ACCOUNT_ID` | `ef7bf2e14252cac1502b6dc47ba1ad04` |
 
 설정 후 `npm run deploy` 를 한 번 돌려야 Worker 가 반영됩니다.

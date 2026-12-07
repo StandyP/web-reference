@@ -133,10 +133,16 @@ async function handleAdd(request, env) {
   if (!res.ok) {
     const detail = (await res.text()).slice(0, 200);
     console.error("dispatch 실패", res.status, detail);
-    return json(
-      { error: `캡처를 시작하지 못했습니다. (GitHub ${res.status})` },
-      502
-    );
+
+    // 401/403 은 거의 항상 토큰 문제다. 몇 달 뒤에 봐도 알아볼 수 있게 적어둔다.
+    const hint =
+      res.status === 401 || res.status === 403
+        ? "GitHub 토큰이 만료됐거나 권한이 모자랍니다. 새로 발급한 뒤 `npx wrangler secret put GH_TOKEN` 으로 바꿔주세요."
+        : res.status === 404
+          ? "저장소를 찾지 못했습니다. 토큰에 이 저장소 권한이 있는지 확인해 주세요."
+          : `캡처를 시작하지 못했습니다. (GitHub ${res.status})`;
+
+    return json({ error: hint }, 502);
   }
 
   return json({ ok: true, url, category });
