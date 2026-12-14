@@ -562,5 +562,17 @@
     ],
     "note": "",
     "capturedAt": "2026-12-14"
+  },
+  {
+    "slug": "musign",
+    "name": "뮤자인",
+    "category": "agency",
+    "url": "https://musign.net/",
+    "tags": [
+      "웹에이전시",
+      "인터랙션"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-14"
   }
 ]
