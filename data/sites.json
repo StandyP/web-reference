@@ -663,5 +663,17 @@
         "/shots/thinkthingthank/mobile-full-12.jpg"
       ]
     }
+  },
+  {
+    "slug": "mogam-re",
+    "name": "목암생명과학연구소",
+    "category": "corp",
+    "url": "https://www.mogam.re.kr/",
+    "tags": [
+      "기업",
+      "인터랙션"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-15"
   }
 ]
