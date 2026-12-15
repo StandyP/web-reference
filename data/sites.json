@@ -586,5 +586,17 @@
     ],
     "note": "",
     "capturedAt": "2026-12-15"
+  },
+  {
+    "slug": "daumcorp",
+    "name": "daum corp.",
+    "category": "bx",
+    "url": "https://daumcorp.com/",
+    "tags": [
+      "회사소개",
+      "인터랙션"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-15"
   }
 ]
