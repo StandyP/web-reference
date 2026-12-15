@@ -73,11 +73,13 @@ jobs:
           NAME: ${{ steps.input.outputs.name }}
           TAGS: ${{ steps.input.outputs.tags }}
         run: |
-          args=("$URL" --category "$CATEGORY" --wait 3000)
+          # 해외(GitHub 서버)에서 접속이 느린 국내 사이트가 있어 넉넉히 준다
+          args=("$URL" --category "$CATEGORY" --wait 3000 --timeout 120)
           [ -n "$NAME" ] && args+=(--name "$NAME")
           [ -n "$TAGS" ] && args+=(--tags "$TAGS")
           node scripts/capture.mjs "${args[@]}"
 
+      # 캡처가 실패하면 위에서 멈추므로, 여기부터는 성공했을 때만 돈다
       - name: 커밋
         env:
           URL: ${{ steps.input.outputs.url }}

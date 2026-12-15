@@ -16,6 +16,7 @@
  *    --click ".popup-close"   캡처 전에 닫을 팝업/쿠키 배너 선택자 (쉼표로 여러 개)
  *    --max-height 24000       풀페이지 세로 상한(px)
  *    --max-slides 12          풀페이지 슬라이더일 때 찍을 최대 화면 수
+ *    --timeout 120            페이지 열기 제한시간(초). 느린 사이트에 올려보세요
  *    --no-slides              슬라이더 감지 끄기 (첫 화면만 찍힘)
  *    --headed                 브라우저 띄워서 눈으로 확인하며 캡처
  *
@@ -81,6 +82,7 @@ const { positional, flags } = parseArgs(process.argv.slice(2));
 const WAIT_EXTRA = Number(flags.wait ?? 1500);
 const MAX_HEIGHT = Number(flags["max-height"] ?? 24000);
 const MAX_SLIDES = Number(flags["max-slides"] ?? 12);
+const GOTO_TIMEOUT = Number(flags.timeout ?? 90) * 1000;
 const HEADED = Boolean(flags.headed);
 const CLICK_SELECTORS = String(flags.click ?? "")
   .split(",")
@@ -228,6 +230,43 @@ async function isSliderPage(page) {
     }
     return false;
   });
+}
+
+/* ── 페이지 열기 ───────────────────────────────────
+ * 국내 사이트는 해외(GitHub Actions)에서 접속하면 느리거나 아예 막히는
+ * 경우가 있다. 넉넉히 기다리고, 실패하면 조건을 낮춰 두 번 더 해본다.
+ * ------------------------------------------------- */
+async function openPage(page, url) {
+  const attempts = [
+    { waitUntil: "load", timeout: GOTO_TIMEOUT },
+    { waitUntil: "domcontentloaded", timeout: GOTO_TIMEOUT },
+    { waitUntil: "commit", timeout: GOTO_TIMEOUT },
+  ];
+
+  let lastErr;
+  for (let i = 0; i < attempts.length; i++) {
+    try {
+      await page.goto(url, attempts[i]);
+      if (i > 0) {
+        console.log(`    · ${i + 1}번째 시도에 열렸습니다 (${attempts[i].waitUntil})`);
+        // commit 단계는 HTML 만 받은 상태라 렌더링을 기다려 준다
+        await page.waitForTimeout(3000);
+      }
+      try {
+        await page.waitForLoadState("networkidle", { timeout: 12000 });
+      } catch {
+        /* 트래커가 계속 돌면 networkidle 이 안 와도 그냥 진행 */
+      }
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts.length - 1) {
+        console.log(`    · 접속 실패, 다시 시도합니다 (${attempts[i].waitUntil})`);
+        await page.waitForTimeout(2000);
+      }
+    }
+  }
+  throw lastErr;
 }
 
 /* ── 팝업 / 쿠키 배너 닫기 ──────────────────────────
@@ -444,6 +483,7 @@ async function captureSite(browser, site) {
 
   // 슬라이더형 페이지에서만 채워지는 다중 이미지 경로
   const shots = {};
+  const failures = [];
 
   for (const [prefix, config] of [
     ["desktop", { viewport: DESKTOP, deviceScaleFactor: 1 }],
@@ -467,15 +507,7 @@ async function captureSite(browser, site) {
     const page = await context.newPage();
 
     try {
-      await page.goto(site.url, {
-        waitUntil: "load",
-        timeout: 60000,
-      });
-      try {
-        await page.waitForLoadState("networkidle", { timeout: 12000 });
-      } catch {
-        /* 트래커가 계속 돌면 networkidle 이 안 와도 그냥 진행 */
-      }
+      await openPage(page, site.url);
 
       const popups = await dismissPopups(page);
       await page.waitForTimeout(WAIT_EXTRA);
@@ -500,10 +532,23 @@ async function captureSite(browser, site) {
         );
       }
     } catch (err) {
-      console.error(`  ✗ ${prefix} 실패: ${err.message.split("\n")[0]}`);
+      const reason = err.message.split("\n")[0];
+      failures.push(`${prefix}: ${reason}`);
+      console.error(`  ✗ ${prefix.padEnd(7)} 실패 — ${reason}`);
     } finally {
       await context.close();
     }
+  }
+
+  // 한 장도 못 찍었으면 등록을 취소한다.
+  // 그냥 두면 목록에 이미지 없는 빈 칸이 생긴다.
+  if (failures.length === 2) {
+    console.error(`  ✗ ${site.name}: 캡처하지 못했습니다.`);
+    await fs.rm(outDir, { recursive: true, force: true }).catch(() => {});
+    return false;
+  }
+  if (failures.length > 0) {
+    console.warn(`  ! 일부만 캡처됐습니다 (${failures.join(" / ")})`);
   }
 
   // 파일명이 기본 규칙과 다른 경우에만 sites.json 에 경로를 남긴다
@@ -537,13 +582,36 @@ const { sites, targets } = await resolveTargets();
 console.log(`\n${targets.length}개 사이트 캡처 시작`);
 
 const browser = await launchBrowser();
+const failed = [];
 try {
-  for (const site of targets) await captureSite(browser, site);
+  for (const site of targets) {
+    const ok = await captureSite(browser, site);
+    if (!ok) failed.push(site);
+  }
 } finally {
   await browser.close();
 }
 
-await writeSites(sites);
+// 한 장도 못 찍은 사이트는 목록에서 뺀다 (빈 칸으로 남지 않도록)
+const failedSlugs = new Set(failed.map((s) => s.slug));
+const kept = sites.filter((s) => !failedSlugs.has(s.slug));
+await writeSites(kept);
+
+if (failed.length > 0) {
+  console.error(`\n✗ ${failed.length}곳을 캡처하지 못해 목록에 넣지 않았습니다:`);
+  for (const s of failed) console.error(`    ${s.name} — ${s.url}`);
+  console.error(
+    `\n  해외에서 막는 국내 사이트일 수 있습니다. 내 컴퓨터에서 다시 해보세요:`
+  );
+  for (const s of failed) {
+    console.error(
+      `    npm run capture -- ${s.url} --category ${s.category}` +
+        (s.name && s.name !== s.slug ? ` --name "${s.name}"` : "")
+    );
+  }
+  console.error("");
+  process.exit(1);
+}
 
 console.log(`\n✓ 완료 — data/sites.json 갱신, public/shots/ 저장`);
 console.log(`  npm run dev 로 확인하세요.\n`);
