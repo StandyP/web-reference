@@ -622,5 +622,46 @@
     ],
     "note": "",
     "capturedAt": "2026-12-15"
+  },
+  {
+    "slug": "thinkthingthank",
+    "name": "thinkthingthank",
+    "category": "agency",
+    "url": "https://thinkthingthank.com/",
+    "tags": [
+      "웹에이전시"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-15",
+    "shots": {
+      "desktopFull": [
+        "/shots/thinkthingthank/desktop-full-01.jpg",
+        "/shots/thinkthingthank/desktop-full-02.jpg",
+        "/shots/thinkthingthank/desktop-full-03.jpg",
+        "/shots/thinkthingthank/desktop-full-04.jpg",
+        "/shots/thinkthingthank/desktop-full-05.jpg",
+        "/shots/thinkthingthank/desktop-full-06.jpg",
+        "/shots/thinkthingthank/desktop-full-07.jpg",
+        "/shots/thinkthingthank/desktop-full-08.jpg",
+        "/shots/thinkthingthank/desktop-full-09.jpg",
+        "/shots/thinkthingthank/desktop-full-10.jpg",
+        "/shots/thinkthingthank/desktop-full-11.jpg",
+        "/shots/thinkthingthank/desktop-full-12.jpg"
+      ],
+      "mobileFull": [
+        "/shots/thinkthingthank/mobile-full-01.jpg",
+        "/shots/thinkthingthank/mobile-full-02.jpg",
+        "/shots/thinkthingthank/mobile-full-03.jpg",
+        "/shots/thinkthingthank/mobile-full-04.jpg",
+        "/shots/thinkthingthank/mobile-full-05.jpg",
+        "/shots/thinkthingthank/mobile-full-06.jpg",
+        "/shots/thinkthingthank/mobile-full-07.jpg",
+        "/shots/thinkthingthank/mobile-full-08.jpg",
+        "/shots/thinkthingthank/mobile-full-09.jpg",
+        "/shots/thinkthingthank/mobile-full-10.jpg",
+        "/shots/thinkthingthank/mobile-full-11.jpg",
+        "/shots/thinkthingthank/mobile-full-12.jpg"
+      ]
+    }
   }
 ]
