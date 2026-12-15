@@ -675,5 +675,18 @@
     ],
     "note": "",
     "capturedAt": "2026-12-15"
+  },
+  {
+    "slug": "studio-jt",
+    "name": "스튜디오 제이티",
+    "category": "agency",
+    "url": "https://www.studio-jt.co.kr/",
+    "tags": [
+      "웹에이전시",
+      "인터랙션",
+      "편집"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-15"
   }
 ]
