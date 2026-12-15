@@ -610,5 +610,17 @@
     ],
     "note": "",
     "capturedAt": "2026-12-15"
+  },
+  {
+    "slug": "mediabrain",
+    "name": "미디어브레인",
+    "category": "agency",
+    "url": "https://www.mediabrain.co.kr/",
+    "tags": [
+      "웹에이전시",
+      "인터랙션"
+    ],
+    "note": "",
+    "capturedAt": "2026-12-15"
   }
 ]
